@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e50914" />
+  <meta name="description" content="Trucada Next — placar, ranking e histórias de truco entre amigos." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <title>Trucada Next</title>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Trucada Next">
+      <span class="brand-mark">T<span>N</span></span>
+      <span class="brand-copy"><strong>TRUCADA</strong><em>NEXT</em></span>
+    </a>
+    <nav class="top-actions" aria-label="Ações principais">
+      <button class="icon-button" id="installButton" hidden title="Instalar no telemóvel">⇩<span>Instalar</span></button>
+      <button class="icon-button" id="resetButton" title="Repor demonstração">↺<span>Repor</span></button>
+    </nav>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero compact-panel">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> campeonato entre amigos</p>
+        <h1>TRUCO DOS<br /><span>AMIGOS NEXT.</span></h1>
+        <p class="hero-subtitle">Regista a batalha. Sobe no ranking. Deixa a próxima equipa por conta da <b>Trucada Next.</b></p>
+      </div>
+      <div class="hero-score-mark" aria-hidden="true"><span>7</span><span>Q</span><span>A</span></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">quem manda na mesa</p><h2>PÓDIO GERAL</h2></div>
+      <button class="text-button" id="editPlayersButton">Editar jogadores <span>→</span></button>
+    </section>
+    <nav class="season-tabs" aria-label="Temporadas"><button class="season-tab active" data-year="2026">CAMPEÕES DE 2026</button><button class="season-tab" data-year="2027">CAMPEÕES DE 2027</button><button class="season-tab trophy-tab" id="trophyTab">TROFÉU <span>★</span></button></nav>
+    <section id="podium" class="podium" aria-label="Pódio dos três primeiros colocados"></section>
+    <section id="trophyView" class="trophy-view" hidden></section>
+
+    <section class="dashboard-grid">
+      <section class="scoreboard panel" id="scoreboard">
+        <div class="panel-heading"><div><p class="eyebrow">partida ao vivo</p><h2>MARCADOR</h2></div><span class="status-pill"><i></i> ao vivo</span></div>
+        <div class="match-meta"><span>mesa <b id="roundLabel">01</b></span><span id="matchDate"></span></div>
+        <div class="teams">
+          <article class="team-card team-red" data-team="a">
+            <div class="team-top"><span class="team-kicker">TIME 01</span><button class="team-edit" data-edit-team="a" aria-label="Editar nome do Time 01">✎</button></div>
+            <input class="team-name" data-team-name="a" value="NÓS" aria-label="Nome do Time 01" />
+            <strong class="team-score" id="scoreA">0</strong>
+            <div class="score-actions"><button class="minus-btn" data-subtract="1" data-team="a" aria-label="Diminuir um ponto do Time 01">−1</button><button class="point-btn" data-add="1" data-team="a">+1 <small>TENTO</small></button><button class="truco-btn" data-team="a">TRUCO <span>↗</span></button></div>
+          </article>
+          <div class="versus"><span>VS</span><div></div></div>
+          <article class="team-card team-white" data-team="b">
+            <div class="team-top"><span class="team-kicker">TIME 02</span><button class="team-edit" data-edit-team="b" aria-label="Editar nome do Time 02">✎</button></div>
+            <input class="team-name" data-team-name="b" value="ELES" aria-label="Nome do Time 02" />
+            <strong class="team-score" id="scoreB">0</strong>
+            <div class="score-actions"><button class="minus-btn" data-subtract="1" data-team="b" aria-label="Diminuir um ponto do Time 02">−1</button><button class="point-btn" data-add="1" data-team="b">+1 <small>TENTO</small></button><button class="truco-btn" data-team="b">TRUCO <span>↗</span></button></div>
+          </article>
+        </div>
+        <div class="match-footer"><button class="outline-button" id="newMatchButton">Nova partida</button><button class="primary-button" id="finishMatchButton">Finalizar partida <span>→</span></button></div>
+      </section>
+
+      <section class="roulette panel" id="trucadaNext">
+        <div class="panel-heading"><div><p class="eyebrow">sorteio de equipas</p><h2>TRUCADA <span>NEXT</span></h2></div><span class="roulette-count" id="rouletteCount">0/7</span></div>
+        <div class="wheel-wrap"><div class="wheel-pointer"></div><div class="wheel" id="wheel"><div class="wheel-center">TN</div></div></div>
+        <p class="roulette-result" id="rouletteResult">Clique para escolher os próximos adversários.</p>
+        <button class="primary-button wide" id="spinButton">Girar Trucada <span>↗</span></button>
+      </section>
+    </section>
+
+    <section class="section-heading economy-heading"><div><p class="eyebrow">fichas virtuais da mesa</p><h2>SALDO DOS AMIGOS</h2></div><button class="text-button" id="configureStakesButton">Definir entradas <span>→</span></button></section>
+    <section class="economy-grid"><article class="economy-summary panel" id="systemBalanceCard"></article><article class="economy-leaders panel" id="wealthLeaders"></article></section>
+    <section class="ranking panel wallet-ranking" id="walletRanking"></section>
+    <section class="money-history panel" id="moneyHistory"></section>
+
+    <section class="section-heading history-heading"><div><p class="eyebrow">da primeira à mais recente</p><h2>HISTÓRICO</h2></div><span class="history-total" id="historyTotal">16 rodadas</span></section>
+    <section class="history-list" id="historyList"></section>
+
+    <section class="section-heading ranking-heading"><div><p class="eyebrow">consistência vence</p><h2>RANKING COMPLETO</h2></div></section>
+    <section class="ranking panel" id="rankingList"></section>
+
+    <footer class="footer"><span class="brand-copy"><strong>TRUCADA</strong><em>NEXT</em></span><span>feito para quem não aceita perder no grito.</span></footer>
+  </main>
+
+  <dialog id="trucoDialog" class="modal"><form method="dialog" class="modal-card"><button class="modal-close" value="cancel" aria-label="Fechar">×</button><p class="eyebrow">aumenta a aposta</p><h2>QUANTO VALE O TRUCO?</h2><p class="modal-help">Escolhe o valor que deve entrar no placar.</p><div class="truco-options"><button value="3" data-truco-value="3">3<small>TRUCO</small></button><button value="6" data-truco-value="6">6<small>TRUCO DE NOVO</small></button><button value="9" data-truco-value="9">9<small>TRUCO DE NOVO</small></button><button value="12" data-truco-value="12">12<small>TRUCO DE NOVO</small></button></div></form></dialog>
+  <dialog id="playersDialog" class="modal"><form method="dialog" class="modal-card player-form"><button class="modal-close" value="cancel" aria-label="Fechar">×</button><p class="eyebrow">mesa da casa</p><h2>JOGADORES</h2><p class="modal-help">Adiciona foto ao jogador ou troca os nomes da mesa.</p><div id="playerInputs"></div><button class="primary-button" value="save">Guardar alterações <span>→</span></button></form></dialog>
+  <dialog id="stakesDialog" class="modal"><form method="dialog" class="modal-card player-form"><button class="modal-close" value="cancel" aria-label="Fechar">×</button><p class="eyebrow">antes de girar</p><h2>ENTRADAS DA MESA</h2><p class="modal-help">Cada jogador escolhe entre 50 e 100 fichas virtuais. Se estiver sem saldo, pode ser marcado como patrocinado pela equipa.</p><div id="stakeInputs"></div><button class="primary-button" value="save">Guardar entradas <span>→</span></button></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
